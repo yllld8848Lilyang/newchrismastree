@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>有人给你留了一棵圣诞树</title>
+<meta name="description" content="点亮它，看看树上挂着什么。">
+<meta name="theme-color" content="#08111f">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="有人给你留了一棵圣诞树">
+<meta property="og:description" content="点亮它，看看树上挂着什么。">
+<meta property="og:image" content="https://yllld8848lilyang.github.io/newchrismastree/share.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231f6b4a' d='M16 5l7 9h-4l6 8h-7v5h-4v-5H7l6-8H9z'/%3E%3Ccircle cx='16' cy='5' r='3' fill='%23f0c15f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-label="可以拖动旋转的圣诞树"></canvas>
+
+<header id="top">
+  <p id="who"></p>
+  <button id="back" class="quiet" hidden>返回编辑</button>
+  <button id="sound" class="quiet" aria-pressed="true">音乐 开</button>
+</header>
+
+<!-- First thing a receiver sees -->
+<section id="cover" class="cover" hidden>
+  <div class="tag">
+    <h1 id="coverTitle"></h1>
+    <p id="coverText"></p>
+    <button id="coverGo" class="main">走近看看</button>
+  </div>
+</section>
+
+<!-- First thing a giver sees -->
+<section id="intro" class="cover" hidden>
+  <div class="intro">
+    <h1>把想说的话，<br>挂在一棵树上</h1>
+    <p>写几段你们的回忆，藏一封信。对方打开链接，一颗一颗点亮它。</p>
+    <div class="row">
+      <button id="introMake" class="main">做一棵送人</button>
+      <button id="introSample" class="quiet">先拆一棵看看</button>
+    </div>
+  </div>
+</section>
+
+<!-- Receiver's guide along the bottom -->
+<section id="guide" hidden>
+  <p id="hint" aria-live="polite"></p>
+  <div id="dots"></div>
+  <div id="guideActions" class="row"></div>
+</section>
+
+<!-- Giver's workbench -->
+<form id="maker" hidden autocomplete="off">
+  <nav id="tabs" role="tablist" aria-label="制作步骤">
+    <button type="button" role="tab" data-tab="0">称呼</button>
+    <button type="button" role="tab" data-tab="1">回忆</button>
+    <button type="button" role="tab" data-tab="2">礼物</button>
+    <button type="button" role="tab" data-tab="3">送出</button>
+  </nav>
+  <div id="panes">
+    <section role="tabpanel" data-pane="0">
+      <label>送给谁<input id="fTo" placeholder="例如 小满"></label>
+      <label>你的落款<input id="fFrom" placeholder="例如 阿树"></label>
+      <label>纪念日（可不填）<input id="fSince" type="date"></label>
+      <p class="note">比如认识那天、在一起那天。对方每次打开，都会看到从那天到今天一共多少天。</p>
+      <fieldset><legend>树的颜色</legend><div id="themes"></div></fieldset>
+    </section>
+    <section role="tabpanel" data-pane="1" hidden>
+      <p class="note">每段回忆是树上的一颗球，最多 6 段。其中 3 段可以配照片。</p>
+      <div id="memories"></div>
+      <button type="button" id="addMemory" class="quiet wide">再挂一段回忆</button>
+    </section>
+    <section role="tabpanel" data-pane="2" hidden>
+      <p class="note">所有回忆点亮后，树下的礼物才能拆。</p>
+      <label>一封信<textarea id="fLetter" rows="6" placeholder="想说的话写在这里"></textarea></label>
+      <label>兑换券（可不填）<input id="fCoupon0" placeholder="例如 陪你看一场你选的电影"></label>
+      <label>再来一张<input id="fCoupon1" placeholder="例如 吵架时我先道歉一次"></label>
+    </section>
+    <section role="tabpanel" data-pane="3" hidden>
+      <p id="sendState" class="lead"></p>
+      <div id="sendReady">
+        <div class="row">
+          <button type="button" id="copyLink" class="main">复制链接</button>
+          <button type="button" id="shareLink" class="quiet" hidden>发给朋友</button>
+          <button type="button" id="tryIt" class="quiet">自己先拆一遍</button>
+        </div>
+        <textarea id="linkBox" rows="3" readonly hidden aria-label="礼物链接"></textarea>
+        <p id="linkSize" class="note"></p>
+        <p class="note">信和照片都装在链接里，不会上传到任何地方。拿到链接的人都能打开，请只发给对方。</p>
+      </div>
+    </section>
+  </div>
+  <footer><button type="button" id="next" class="main wide">下一步</button></footer>
+</form>
+
+<dialog id="paper" aria-labelledby="paperTitle">
+  <div id="paperBody"></div>
+</dialog>
+<p id="toast" role="status"></p>
+<noscript>打开这棵树需要启用 JavaScript。</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
